@@ -17,27 +17,45 @@ namespace QT55EQ_feleves
             LoadLocations();
         }
 
-        private async void OnSaveLocationClicked(object sender, EventArgs e)
+        private async void OnSaveNoteClicked(object sender, EventArgs e)
         {
+            string noteText = NoteEditor.Text?.Trim();
+            if (string.IsNullOrEmpty(noteText))
+            {
+                await DisplayAlert("Hiba", "A jegyzet nem lehet üres!", "OK");
+                return;
+            }
+
             try
             {
-                var location = await Geolocation.GetLastKnownLocationAsync();
+                var location = await Geolocation.GetLastKnownLocationAsync()
+                               ?? await Geolocation.GetLocationAsync(new GeolocationRequest(GeolocationAccuracy.Medium));
 
                 if (location == null)
-                    location = await Geolocation.GetLocationAsync(new GeolocationRequest(GeolocationAccuracy.Medium));
-
-                if (location != null)
                 {
-                    var record = new LocationRecord
-                    {
-                        Latitude = location.Latitude,
-                        Longitude = location.Longitude,
-                        Timestamp = DateTime.Now
-                    };
-
-                    await _databaseService.SaveLocationAsync(record);
-                    await LoadLocations();
+                    await DisplayAlert("Hiba", "Nem sikerült lekérni a helyzetet.", "OK");
+                    return;
                 }
+
+                var record = new LocationRecord
+                {
+                    Latitude = location.Latitude,
+                    Longitude = location.Longitude,
+                    Timestamp = DateTime.Now
+                };
+
+                await _databaseService.SaveLocationAsync(record);
+
+                var note = new NoteRecord
+                {
+                    NoteText = noteText,
+                    LocationRecordId = record.Id
+                };
+
+                await _databaseService.SaveNoteAsync(note);
+                NoteEditor.Text = string.Empty;
+
+                await LoadLocations();
             }
             catch (Exception ex)
             {
@@ -47,8 +65,17 @@ namespace QT55EQ_feleves
 
         private async Task LoadLocations()
         {
-            var records = await _databaseService.GetLocationsAsync();
-            LocationsListView.ItemsSource = records.OrderByDescending(r => r.Timestamp).ToList();
+            var joined = await _databaseService.GetAllWithNotesAsync();
+
+            var displayList = joined.Select(j => new NoteDisplayItem
+            {
+                Timestamp = j.Item1.Timestamp,
+                Latitude = j.Item1.Latitude,
+                Longitude = j.Item1.Longitude,
+                NoteText = j.Item2?.NoteText ?? "(nincs jegyzet)"
+            }).ToList();
+
+            LocationsListView.ItemsSource = displayList;
         }
     }
 }
