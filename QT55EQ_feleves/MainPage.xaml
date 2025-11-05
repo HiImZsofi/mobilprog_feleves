@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QT55EQ_feleves.MainPage">
+
+    <VerticalStackLayout Padding="20">
+        <Label Text="Helymeghatározás GPS-szel" 
+               FontAttributes="Bold" 
+               FontSize="20" 
+               HorizontalOptions="Center" />
+
+        <Button Text="Pozíció mentése" Clicked="OnSaveLocationClicked" />
+
+        <CollectionView x:Name="LocationsListView" Margin="0,20,0,0">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Padding="10" Margin="5">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Timestamp}" FontAttributes="Bold" />
+                            <Label Text="{Binding Latitude, StringFormat='Latitude: {0:F5}'}" />
+                            <Label Text="{Binding Longitude, StringFormat='Longitude: {0:F5}'}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+
+</ContentPage>
