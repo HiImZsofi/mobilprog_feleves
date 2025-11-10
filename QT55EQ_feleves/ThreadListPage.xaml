@@ -3,24 +3,71 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="QT55EQ_feleves.ThreadsListPage">
 
-    <VerticalStackLayout Padding="20">
-        <Entry x:Name="SearchEntry" Placeholder="Keresés..." TextChanged="OnSearchChanged"/>
-        <CollectionView x:Name="ThreadsView">
+    <VerticalStackLayout Padding="20" Spacing="10">
+
+        <Entry x:Name="SearchEntry"
+               Placeholder="Keresés threadek között..."
+               TextChanged="OnSearchChanged"
+               ClearButtonVisibility="WhileEditing" />
+
+        <CollectionView x:Name="ThreadsView"
+                        SelectionMode="None">
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <Frame BorderColor="LightGray" Padding="10" Margin="5">
-                        <VerticalStackLayout>
-                            <Label Text="{Binding Title}" FontAttributes="Bold" />
-                            <Label Text="{Binding Content}" LineBreakMode="TailTruncation" MaxLines="2"/>
-                            <Label Text="{Binding Timestamp, StringFormat='{0:yyyy-MM-dd HH:mm}'}" FontSize="10" TextColor="Gray"/>
-                            <Label Text="{Binding Latitude, StringFormat='Lat: {0:F5}'}"
-                           FontSize="10" TextColor="Gray" IsVisible="{Binding Latitude, Converter={StaticResource NullToBoolConverter}}" />
-                            <Label Text="{Binding Longitude, StringFormat='Lon: {0:F5}'}"
-                           FontSize="10" TextColor="Gray" IsVisible="{Binding Longitude, Converter={StaticResource NullToBoolConverter}}" />
-                        </VerticalStackLayout>
-                        <Frame.GestureRecognizers>
-                            <TapGestureRecognizer CommandParameter="{Binding .}" Tapped="OnThreadTapped"/>
-                        </Frame.GestureRecognizers>
+                    <Frame BorderColor="LightGray"
+                           Padding="10"
+                           Margin="5"
+                           HasShadow="False"
+                           BackgroundColor="Black">
+                        <Grid>
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    CommandParameter="{Binding .}"
+                                    Tapped="OnThreadTapped" />
+                            </Grid.GestureRecognizers>
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Frame WidthRequest="50"
+                                   HeightRequest="50"
+                                   CornerRadius="25"
+                                   Padding="0"
+                                   Grid.Column="0"
+                                   HasShadow="False">
+                                <Image Source="{Binding ImagePath}"
+                                       Aspect="AspectFill" />
+                            </Frame>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="2" Padding="10,0,0,0">
+                                <Label Text="{Binding UserName}" FontAttributes="Bold" />
+                                <Label Text="{Binding Title}" FontSize="14" FontAttributes="Bold" />
+                                <Label Text="{Binding Content}" FontSize="13"
+                                       LineBreakMode="TailTruncation"
+                                       MaxLines="2" />
+                                <Label Text="{Binding Timestamp, StringFormat='{0:yyyy-MM-dd HH:mm}'}"
+                                       FontSize="10"
+                                       TextColor="Gray" />
+                                <Label Text="{Binding Latitude, StringFormat='Lat: {0:F4}'}"
+                                       FontSize="10"
+                                       TextColor="Gray" />
+                                <Label Text="{Binding Longitude, StringFormat='Lon: {0:F4}'}"
+                                       FontSize="10"
+                                       TextColor="Gray" />
+                            </VerticalStackLayout>
+
+                            <Button Text="Törlés"
+                                    CommandParameter="{Binding .}"
+                                    Clicked="OnDeleteThreadClicked"
+                                    FontSize="12"
+                                    TextColor="Red"
+                                    BackgroundColor="Transparent"
+                                    HorizontalOptions="End"
+                                    VerticalOptions="Start"
+                                    Grid.ColumnSpan="2" />
+                        </Grid>
                     </Frame>
                 </DataTemplate>
             </CollectionView.ItemTemplate>

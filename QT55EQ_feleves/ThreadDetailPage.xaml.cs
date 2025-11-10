@@ -7,6 +7,7 @@ namespace QT55EQ_feleves
     {
         private readonly DatabaseService _db;
         private readonly ThreadRecord _thread;
+        private string _replyImagePath;
 
         public ThreadDetailPage(ThreadRecord thread)
         {
@@ -26,19 +27,40 @@ namespace QT55EQ_feleves
             RepliesView.ItemsSource = await _db.GetRepliesForThreadAsync(_thread.Id);
         }
 
+        private async void OnPickReplyImageClicked(object sender, EventArgs e)
+        {
+            var result = await FilePicker.PickAsync(new PickOptions
+            {
+                PickerTitle = "Válassz egy képet",
+                FileTypes = FilePickerFileType.Images
+            });
+
+            if (result != null)
+            {
+                _replyImagePath = result.FullPath;
+                ReplyImagePreview.Source = _replyImagePath;
+            }
+        }
+
         private async void OnSendReplyClicked(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(ReplyEditor.Text)) return;
+            if (string.IsNullOrWhiteSpace(this.ReplyEditor.Text)) return;
 
             var reply = new ReplyRecord
             {
                 ThreadId = _thread.Id,
-                ReplyText = ReplyEditor.Text.Trim(),
-                Timestamp = DateTime.Now
+                ReplyText = this.ReplyEditor.Text.Trim(),
+                Timestamp = DateTime.Now,
+                UserName = string.IsNullOrWhiteSpace(this.ReplyUserNameEntry.Text) ? "Anonim" : this.ReplyUserNameEntry.Text.Trim(),
+                ImagePath = _replyImagePath
             };
 
             await _db.SaveReplyAsync(reply);
-            ReplyEditor.Text = string.Empty;
+            this.ReplyEditor.Text = string.Empty;
+            this.ReplyUserNameEntry.Text = string.Empty;
+            _replyImagePath = null;
+            ReplyImagePreview.Source = null;
+
             LoadReplies();
         }
 
@@ -70,5 +92,12 @@ namespace QT55EQ_feleves
 
             await Navigation.PopAsync();
         }
+
+        private void OnToggleReplyClicked(object sender, EventArgs e) { 
+            ReplySection.IsVisible = !ReplySection.IsVisible;
+
+            ToggleReplyButton.Text = ReplySection.IsVisible ? "Válasz bezárása" : "Válasz írása";
+        }
+
     }
 }

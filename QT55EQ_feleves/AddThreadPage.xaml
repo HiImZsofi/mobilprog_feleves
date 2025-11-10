@@ -3,10 +3,18 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="QT55EQ_feleves.AddThreadPage">
     <ScrollView>
-        <VerticalStackLayout Padding="20">
+        <VerticalStackLayout Padding="20" Spacing="10">
             <Label Text="Új thread" FontAttributes="Bold" FontSize="22" />
+
+            <Entry x:Name="UserNameEntry" Placeholder="Neved..." />
+            <Button Text="Profilkép kiválasztása" Clicked="OnPickImageClicked" />
+            <Frame WidthRequest="80" HeightRequest="80" CornerRadius="40" Padding="0" BackgroundColor="LightGray" HorizontalOptions="Start" HasShadow="False">
+                <Image x:Name="PreviewImage"
+           Aspect="AspectFill" />
+            </Frame>
+
             <Entry x:Name="TitleEntry" Placeholder="Cím..." />
-            <Editor x:Name="ContentEditor" Placeholder="Tartalom..." AutoSize="TextChanges" HeightRequest="150"/>
+            <Editor x:Name="ContentEditor" Placeholder="Tartalom..." AutoSize="TextChanges" HeightRequest="150" />
             <Button Text="Thread mentése" Clicked="OnSaveThreadClicked" />
         </VerticalStackLayout>
     </ScrollView>

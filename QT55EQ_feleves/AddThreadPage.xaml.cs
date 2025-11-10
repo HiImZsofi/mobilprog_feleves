@@ -6,12 +6,27 @@ namespace QT55EQ_feleves
     public partial class AddThreadPage : ContentPage
     {
         private readonly DatabaseService _db;
+        private string _selectedImagePath;
 
         public AddThreadPage()
         {
             InitializeComponent();
-            string path = Path.Combine(FileSystem.AppDataDirectory, "forum.db3");
-            _db = new DatabaseService(path);
+            _db = new DatabaseService(Path.Combine(FileSystem.AppDataDirectory, "forum.db3"));
+        }
+
+        private async void OnPickImageClicked(object sender, EventArgs e)
+        {
+            var result = await FilePicker.PickAsync(new PickOptions
+            {
+                PickerTitle = "Válassz egy képet",
+                FileTypes = FilePickerFileType.Images
+            });
+
+            if (result != null)
+            {
+                _selectedImagePath = result.FullPath;
+                PreviewImage.Source = _selectedImagePath;
+            }
         }
 
         private async void OnSaveThreadClicked(object sender, EventArgs e)
@@ -31,7 +46,9 @@ namespace QT55EQ_feleves
                 Content = ContentEditor.Text.Trim(),
                 Timestamp = DateTime.Now,
                 Latitude = location?.Latitude,
-                Longitude = location?.Longitude
+                Longitude = location?.Longitude,
+                UserName = string.IsNullOrWhiteSpace(UserNameEntry.Text) ? "Ismeretlen" : UserNameEntry.Text.Trim(),
+                ImagePath = _selectedImagePath
             };
 
             await _db.SaveThreadAsync(thread);

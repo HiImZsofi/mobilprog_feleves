@@ -3,38 +3,79 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="QT55EQ_feleves.ThreadDetailPage">
 
-    <VerticalStackLayout Padding="20">
-        <Label x:Name="TitleLabel" FontAttributes="Bold" FontSize="20"/>
-        <Label x:Name="ContentLabel" />
-        <Label x:Name="DateLabel" FontSize="10" TextColor="Gray" />
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+            <Label x:Name="TitleLabel" FontAttributes="Bold" FontSize="20"/>
+            <Label x:Name="ContentLabel" />
+            <Label x:Name="DateLabel" FontSize="10" TextColor="Gray" />
 
-        <Button Text="Thread törlése"
-            Clicked="OnDeleteThreadClicked"
-            TextColor="Red"
-            Margin="0,10,0,10" />
+            <Button Text="Thread törlése"
+                    Clicked="OnDeleteThreadClicked"
+                    TextColor="Red"
+                    Margin="0,10,0,10" />
 
-        <Label Text="Válaszok:" FontAttributes="Bold" Margin="0,10,0,0"/>
-        <CollectionView x:Name="RepliesView">
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <Frame BorderColor="LightGray" Padding="10" Margin="5">
-                        <VerticalStackLayout>
-                            <Label Text="{Binding ReplyText}" />
-                            <Label Text="{Binding Timestamp, StringFormat='{0:yyyy-MM-dd HH:mm:ss}'}" 
-                           FontSize="10" TextColor="Gray" />
-                            <Button Text="Törlés" 
-                            Clicked="OnDeleteReplyClicked"
-                            CommandParameter="{Binding .}"
-                            FontSize="12"
-                            TextColor="Red" 
-                            HorizontalOptions="End" />
-                        </VerticalStackLayout>
-                    </Frame>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+            <Label Text="Válaszok:" FontAttributes="Bold" Margin="0,10,0,0"/>
 
-        <Editor x:Name="ReplyEditor" Placeholder="Írj választ..." AutoSize="TextChanges" />
-        <Button Text="Válasz küldése" Clicked="OnSendReplyClicked" />
-    </VerticalStackLayout>
+            <CollectionView x:Name="RepliesView">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BorderColor="LightGray" Padding="10" Margin="5">
+                            <HorizontalStackLayout Spacing="10">
+                                <Frame WidthRequest="40" HeightRequest="40" CornerRadius="20" Padding="0" HasShadow="False">
+                                    <Image Source="{Binding ImagePath}" Aspect="AspectFill" />
+                                </Frame>
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding UserName}" FontAttributes="Bold" FontSize="13" />
+                                    <Label Text="{Binding ReplyText}" FontSize="13" />
+                                    <Label Text="{Binding Timestamp, StringFormat='{0:yyyy-MM-dd HH:mm}'}"
+                                           FontSize="10" TextColor="Gray" />
+                                    <Button Text="Törlés"
+                                            Clicked="OnDeleteReplyClicked"
+                                            CommandParameter="{Binding .}"
+                                            FontSize="12"
+                                            TextColor="Red"
+                                            BackgroundColor="Transparent"
+                                            HorizontalOptions="End" />
+                                </VerticalStackLayout>
+                            </HorizontalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button x:Name="ToggleReplyButton"
+                    Text="Válasz írása"
+                    Clicked="OnToggleReplyClicked"
+                    Margin="0,10,0,0" />
+
+            <VerticalStackLayout x:Name="ReplySection"
+                                 IsVisible="False"
+                                 Spacing="10"
+                                 Margin="0,10,0,0">
+
+                <Entry x:Name="ReplyUserNameEntry" Placeholder="Neved..." />
+
+                <Button Text="Kép kiválasztása" Clicked="OnPickReplyImageClicked" />
+
+                <Frame WidthRequest="80"
+                       HeightRequest="80"
+                       CornerRadius="40"
+                       Padding="0"
+                       BackgroundColor="LightGray"
+                       HorizontalOptions="Start"
+                       HasShadow="False">
+                    <Image x:Name="ReplyImagePreview" Aspect="AspectFill" />
+                </Frame>
+
+                <Editor x:Name="ReplyEditor"
+                        Placeholder="Írj választ..."
+                        AutoSize="TextChanges"
+                        HeightRequest="100" />
+
+                <Button Text="Válasz küldése"
+                        Clicked="OnSendReplyClicked" />
+
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
