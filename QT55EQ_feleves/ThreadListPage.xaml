@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QT55EQ_feleves.ThreadsListPage">
+
+    <VerticalStackLayout Padding="20">
+        <Entry x:Name="SearchEntry" Placeholder="Keresés..." TextChanged="OnSearchChanged"/>
+        <CollectionView x:Name="ThreadsView">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame BorderColor="LightGray" Padding="10" Margin="5">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Title}" FontAttributes="Bold" />
+                            <Label Text="{Binding Content}" LineBreakMode="TailTruncation" MaxLines="2"/>
+                            <Label Text="{Binding Timestamp, StringFormat='{0:yyyy-MM-dd HH:mm}'}" FontSize="10" TextColor="Gray"/>
+                        </VerticalStackLayout>
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer CommandParameter="{Binding .}" Tapped="OnThreadTapped"/>
+                        </Frame.GestureRecognizers>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

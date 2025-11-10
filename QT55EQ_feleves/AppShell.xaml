@@ -1,14 +1,23 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <Shell
-    x:Class="QT55EQ_feleves.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:QT55EQ_feleves"
-    Title="QT55EQ_feleves">
+    x:Class="QT55EQ_feleves.AppShell">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <ShellContent 
+        Title="Fórum" 
+        ContentTemplate="{DataTemplate local:MainPage}" 
+        Route="main" />
+
+    <ShellContent 
+        Title="Új thread" 
+        ContentTemplate="{DataTemplate local:AddThreadPage}" 
+        Route="addthread" />
+
+    <ShellContent 
+        Title="Threadek" 
+        ContentTemplate="{DataTemplate local:ThreadsListPage}" 
+        Route="threads" />
 
 </Shell>

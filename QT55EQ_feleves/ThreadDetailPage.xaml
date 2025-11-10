@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QT55EQ_feleves.ThreadDetailPage">
+
+    <VerticalStackLayout Padding="20">
+        <Label x:Name="TitleLabel" FontAttributes="Bold" FontSize="20"/>
+        <Label x:Name="ContentLabel" />
+        <Label x:Name="DateLabel" FontSize="10" TextColor="Gray" />
+
+        <Label Text="Válaszok:" FontAttributes="Bold" Margin="0,10,0,0"/>
+        <CollectionView x:Name="RepliesView">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame BorderColor="LightGray" Padding="10" Margin="5">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding ReplyText}" />
+                            <Label Text="{Binding Timestamp, StringFormat='{0:yyyy-MM-dd HH:mm:ss}'}" 
+                           FontSize="10" TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Editor x:Name="ReplyEditor" Placeholder="Írj választ..." AutoSize="TextChanges" />
+        <Button Text="Válasz küldése" Clicked="OnSendReplyClicked" />
+    </VerticalStackLayout>
+</ContentPage>

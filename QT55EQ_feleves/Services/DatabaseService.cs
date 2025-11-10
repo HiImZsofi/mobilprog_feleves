@@ -10,42 +10,33 @@ namespace QT55EQ_feleves.Services
 {
     public class DatabaseService
     {
-        private readonly SQLiteAsyncConnection _database;
+        private readonly SQLiteAsyncConnection _db;
 
         public DatabaseService(string dbPath)
         {
-            _database = new SQLiteAsyncConnection(dbPath);
-            _database.CreateTableAsync<LocationRecord>().Wait();
-            _database.CreateTableAsync<NoteRecord>().Wait();
+            _db = new SQLiteAsyncConnection(dbPath);
+            _db.CreateTableAsync<ThreadRecord>().Wait();
+            _db.CreateTableAsync<ReplyRecord>().Wait();
         }
 
-        public Task<int> SaveLocationAsync(LocationRecord record)
-        {
-            return _database.InsertAsync(record);
-        }
+        public Task<int> SaveThreadAsync(ThreadRecord thread)
+            => _db.InsertAsync(thread);
 
-        public Task<int> SaveNoteAsync(NoteRecord note)
-        {
-            return _database.InsertAsync(note);
-        }
+        public Task<List<ThreadRecord>> GetThreadsAsync()
+            => _db.Table<ThreadRecord>().OrderByDescending(t => t.Timestamp).ToListAsync();
 
-        public Task<List<LocationRecord>> GetLocationsAsync()
-        {
-            return _database.Table<LocationRecord>().ToListAsync();
-        }
+        public Task<List<ThreadRecord>> SearchThreadsAsync(string keyword)
+            => _db.Table<ThreadRecord>()
+                  .Where(t => t.Title.Contains(keyword) || t.Content.Contains(keyword))
+                  .ToListAsync();
 
-        public async Task<List<(LocationRecord, NoteRecord)>> GetAllWithNotesAsync()
-        {
-            var locations = await _database.Table<LocationRecord>().ToListAsync();
-            var notes = await _database.Table<NoteRecord>().ToListAsync();
+        public Task<int> SaveReplyAsync(ReplyRecord reply)
+            => _db.InsertAsync(reply);
 
-            var result = from loc in locations
-                         join n in notes on loc.Id equals n.LocationRecordId into ln
-                         from note in ln.DefaultIfEmpty()
-                         orderby loc.Timestamp descending
-                         select (loc, note);
-
-            return result.ToList();
-        }
+        public Task<List<ReplyRecord>> GetRepliesForThreadAsync(int threadId)
+            => _db.Table<ReplyRecord>()
+                  .Where(r => r.ThreadId == threadId)
+                  .OrderBy(r => r.Timestamp)
+                  .ToListAsync();
     }
 }

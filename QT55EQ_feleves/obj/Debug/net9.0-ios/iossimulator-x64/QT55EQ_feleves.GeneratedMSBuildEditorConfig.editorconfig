@@ -18,6 +18,12 @@ build_property.EnableGeneratedComInterfaceComImportInterop =
 build_property.EffectiveAnalysisLevelStyle = 9.0
 build_property.EnableCodeStyleSeverity = 
 
+[C:/Users/zsofi/source/repos/QT55EQ_feleves/QT55EQ_feleves/AddThreadPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = QT55EQ_feleves.AddThreadPage.xaml
+build_metadata.AdditionalFiles.TargetPath = AddThreadPage.xaml
+build_metadata.AdditionalFiles.RelativePath = AddThreadPage.xaml
+
 [C:/Users/zsofi/source/repos/QT55EQ_feleves/QT55EQ_feleves/App.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = QT55EQ_feleves.App.xaml
@@ -47,3 +53,15 @@ build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = QT55EQ_feleves.Resources.Styles.Styles.xaml
 build_metadata.AdditionalFiles.TargetPath = Resources\Styles\Styles.xaml
 build_metadata.AdditionalFiles.RelativePath = Resources\Styles\Styles.xaml
+
+[C:/Users/zsofi/source/repos/QT55EQ_feleves/QT55EQ_feleves/ThreadDetailPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = QT55EQ_feleves.ThreadDetailPage.xaml
+build_metadata.AdditionalFiles.TargetPath = ThreadDetailPage.xaml
+build_metadata.AdditionalFiles.RelativePath = ThreadDetailPage.xaml
+
+[C:/Users/zsofi/source/repos/QT55EQ_feleves/QT55EQ_feleves/ThreadListPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = QT55EQ_feleves.ThreadListPage.xaml
+build_metadata.AdditionalFiles.TargetPath = ThreadListPage.xaml
+build_metadata.AdditionalFiles.RelativePath = ThreadListPage.xaml
