@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("QT55EQ_feleves")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+cd10752f3e8bb5b211d219bf9ce0d22d084ec9a5")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+c3cf3a426c382f27f0cc1a70b0169db9b323c145")]
 [assembly: System.Reflection.AssemblyProductAttribute("QT55EQ_feleves")]
 [assembly: System.Reflection.AssemblyTitleAttribute("QT55EQ_feleves")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

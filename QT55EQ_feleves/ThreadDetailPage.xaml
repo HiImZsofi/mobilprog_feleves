@@ -8,6 +8,11 @@
         <Label x:Name="ContentLabel" />
         <Label x:Name="DateLabel" FontSize="10" TextColor="Gray" />
 
+        <Button Text="Thread törlése"
+            Clicked="OnDeleteThreadClicked"
+            TextColor="Red"
+            Margin="0,10,0,10" />
+
         <Label Text="Válaszok:" FontAttributes="Bold" Margin="0,10,0,0"/>
         <CollectionView x:Name="RepliesView">
             <CollectionView.ItemTemplate>
@@ -17,6 +22,12 @@
                             <Label Text="{Binding ReplyText}" />
                             <Label Text="{Binding Timestamp, StringFormat='{0:yyyy-MM-dd HH:mm:ss}'}" 
                            FontSize="10" TextColor="Gray" />
+                            <Button Text="Törlés" 
+                            Clicked="OnDeleteReplyClicked"
+                            CommandParameter="{Binding .}"
+                            FontSize="12"
+                            TextColor="Red" 
+                            HorizontalOptions="End" />
                         </VerticalStackLayout>
                     </Frame>
                 </DataTemplate>

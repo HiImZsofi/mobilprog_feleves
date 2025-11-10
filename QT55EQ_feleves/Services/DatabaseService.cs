@@ -38,5 +38,23 @@ namespace QT55EQ_feleves.Services
                   .Where(r => r.ThreadId == threadId)
                   .OrderBy(r => r.Timestamp)
                   .ToListAsync();
+
+        public Task<int> DeleteThreadAsync(ThreadRecord thread)
+    => _db.DeleteAsync(thread);
+
+        public async Task DeleteThreadWithRepliesAsync(ThreadRecord thread)
+        {
+            var replies = await _db.Table<ReplyRecord>()
+                                   .Where(r => r.ThreadId == thread.Id)
+                                   .ToListAsync();
+
+            foreach (var reply in replies)
+                await _db.DeleteAsync(reply);
+
+            await _db.Table<ThreadRecord>().DeleteAsync(t => t.Id == thread.Id);
+        }
+
+        public Task<int> DeleteReplyAsync(ReplyRecord reply)
+    => _db.DeleteAsync(reply);
     }
 }

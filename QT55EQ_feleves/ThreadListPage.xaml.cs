@@ -15,6 +15,12 @@ namespace QT55EQ_feleves
             LoadThreads();
         }
 
+        protected override void OnAppearing()
+        {
+            base.OnAppearing();
+            LoadThreads();
+        }
+
         private async void LoadThreads(string search = "")
         {
             var threads = string.IsNullOrWhiteSpace(search)
@@ -33,6 +39,21 @@ namespace QT55EQ_feleves
             var thread = e.Parameter as ThreadRecord;
             if (thread != null)
                 await Navigation.PushAsync(new ThreadDetailPage(thread));
+        }
+
+        private async void OnDeleteThreadClicked(object sender, EventArgs e)
+        {
+            var button = sender as Button;
+            var thread = button?.CommandParameter as ThreadRecord;
+
+            if (thread == null)
+                return;
+
+            bool confirm = await DisplayAlert("Törlés", $"Biztosan törlöd a(z) '{thread.Title}' threadet?", "Igen", "Mégse");
+            if (!confirm) return;
+
+            await _db.DeleteThreadAsync(thread);
+            LoadThreads();
         }
     }
 }
